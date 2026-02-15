@@ -1,0 +1,1484 @@
+/* ========================================
+   Pare Pare Booth - Cute Photo Booth Theme
+   ======================================== */
+
+:root {
+    /* Pastel Color Palette */
+    --pink-light: #FFE4F0;
+    --pink: #FF8DC7;
+    --pink-dark: #E75A97;
+    --purple-light: #F0E4FF;
+    --purple: #C89DFF;
+    --purple-dark: #9B6DD7;
+    --blue-light: #E4F0FF;
+    --blue: #8DB8FF;
+    --mint: #B8F0D8;
+    --mint-dark: #6DD7A8;
+    --yellow-light: #FFF8E4;
+    --yellow: #FFD88D;
+    --coral: #FF9B9B;
+    --white: #FFFFFF;
+    --dark: #2D1B3D;
+    --gray: #8E8AA0;
+    --gray-light: #F5F0FF;
+
+    /* Gradients */
+    --gradient-main: linear-gradient(135deg, #FFE4F0 0%, #F0E4FF 50%, #E4F0FF 100%);
+    --gradient-pink: linear-gradient(135deg, #FF8DC7, #E75A97);
+    --gradient-purple: linear-gradient(135deg, #C89DFF, #9B6DD7);
+    --gradient-sunset: linear-gradient(135deg, #FF9B9B, #FF8DC7, #C89DFF);
+    --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1));
+
+    /* Shadows */
+    --shadow-sm: 0 2px 8px rgba(155, 109, 215, 0.15);
+    --shadow-md: 0 4px 20px rgba(155, 109, 215, 0.2);
+    --shadow-lg: 0 8px 40px rgba(155, 109, 215, 0.25);
+    --shadow-glow: 0 0 30px rgba(200, 157, 255, 0.3);
+
+    /* Typography */
+    --font-main: 'Quicksand', sans-serif;
+    --font-display: 'Fredoka One', cursive;
+
+    /* Spacing */
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 30px;
+    --radius-xl: 40px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-main);
+    background: var(--gradient-main);
+    color: var(--dark);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========================================
+   Animated Background
+   ======================================== */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.animated-bg .bubble {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: float 20s infinite ease-in-out;
+}
+
+.animated-bg .bubble:nth-child(1) {
+    width: 200px;
+    height: 200px;
+    background: var(--pink);
+    top: 10%;
+    left: 5%;
+    animation-delay: 0s;
+    animation-duration: 25s;
+}
+
+.animated-bg .bubble:nth-child(2) {
+    width: 150px;
+    height: 150px;
+    background: var(--purple);
+    top: 60%;
+    right: 10%;
+    animation-delay: -5s;
+    animation-duration: 20s;
+}
+
+.animated-bg .bubble:nth-child(3) {
+    width: 100px;
+    height: 100px;
+    background: var(--blue);
+    top: 30%;
+    right: 30%;
+    animation-delay: -10s;
+    animation-duration: 22s;
+}
+
+.animated-bg .bubble:nth-child(4) {
+    width: 180px;
+    height: 180px;
+    background: var(--mint);
+    bottom: 10%;
+    left: 20%;
+    animation-delay: -15s;
+    animation-duration: 28s;
+}
+
+.animated-bg .bubble:nth-child(5) {
+    width: 120px;
+    height: 120px;
+    background: var(--yellow);
+    top: 50%;
+    left: 50%;
+    animation-delay: -8s;
+    animation-duration: 18s;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg) scale(1);
+    }
+
+    25% {
+        transform: translate(30px, -50px) rotate(90deg) scale(1.1);
+    }
+
+    50% {
+        transform: translate(-20px, 20px) rotate(180deg) scale(0.9);
+    }
+
+    75% {
+        transform: translate(50px, 30px) rotate(270deg) scale(1.05);
+    }
+}
+
+/* ========================================
+   Glass Card
+   ======================================== */
+.glass-card {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+/* ========================================
+   Buttons
+   ======================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border: none;
+    border-radius: var(--radius-xl);
+    font-family: var(--font-main);
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.btn:hover::before {
+    opacity: 1;
+}
+
+.btn-primary {
+    background: var(--gradient-pink);
+    color: white;
+    box-shadow: 0 4px 15px rgba(231, 90, 151, 0.4);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(231, 90, 151, 0.5);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px) scale(0.98);
+}
+
+.btn-secondary {
+    background: var(--gradient-purple);
+    color: white;
+    box-shadow: 0 4px 15px rgba(155, 109, 215, 0.4);
+}
+
+.btn-secondary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(155, 109, 215, 0.5);
+}
+
+.btn-outline {
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--purple-dark);
+    border: 2px solid var(--purple);
+    backdrop-filter: blur(10px);
+}
+
+.btn-outline:hover {
+    background: var(--purple);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-sm {
+    padding: 8px 20px;
+    font-size: 0.85rem;
+}
+
+.btn-lg {
+    padding: 18px 44px;
+    font-size: 1.15rem;
+}
+
+.btn-icon {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.3rem;
+}
+
+/* ========================================
+   Layout Cards for Photo Count Selection
+   ======================================== */
+.layout-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(15px);
+    border: 3px solid transparent;
+    border-radius: var(--radius-md);
+    padding: 14px 8px;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.layout-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
+    padding: 3px;
+    background: var(--gradient-sunset);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s;
+}
+
+.layout-card:hover::before,
+.layout-card.active::before {
+    opacity: 1;
+}
+
+.layout-card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: var(--shadow-lg);
+}
+
+.layout-card.active {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-glow);
+    border-color: var(--purple);
+}
+
+.layout-preview {
+    display: grid;
+    gap: 3px;
+    margin-bottom: 8px;
+    padding: 6px;
+    background: var(--gray-light);
+    border-radius: var(--radius-sm);
+    aspect-ratio: auto;
+}
+
+.layout-preview .cell {
+    background: var(--gradient-sunset);
+    border-radius: 4px;
+    min-height: 18px;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.layout-card:hover .cell,
+.layout-card.active .cell {
+    opacity: 1;
+}
+
+.layout-card h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--purple-dark);
+    margin-bottom: 2px;
+}
+
+.layout-card p {
+    font-size: 0.75rem;
+    color: var(--gray);
+    font-weight: 500;
+}
+
+/* ========================================
+   Camera Page
+   ======================================== */
+.camera-container {
+    position: relative;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    background: #000;
+    aspect-ratio: 3/4;
+    max-height: 50vh;
+}
+
+@media (min-width: 769px) {
+    .camera-container {
+        max-height: 65vh;
+    }
+}
+
+.camera-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.camera-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.capture-flash {
+    position: absolute;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    animation: flash 0.3s ease-out;
+}
+
+@keyframes flash {
+    0% {
+        opacity: 0.9;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Countdown */
+.countdown-display {
+    font-family: var(--font-display);
+    font-size: 8rem;
+    color: white;
+    text-shadow: 0 0 40px rgba(200, 157, 255, 0.8), 0 0 80px rgba(200, 157, 255, 0.4);
+    animation: countdownPulse 1s ease-in-out;
+    position: absolute;
+    z-index: 10;
+}
+
+@keyframes countdownPulse {
+    0% {
+        transform: scale(2);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    90% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+}
+
+.photo-counter {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 8px 16px;
+    border-radius: var(--radius-xl);
+    font-weight: 700;
+    font-size: 0.9rem;
+    z-index: 5;
+}
+
+.camera-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.capture-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 4px solid var(--pink);
+    background: white;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(231, 90, 151, 0.3);
+}
+
+@media (min-width: 769px) {
+    .capture-btn {
+        width: 72px;
+        height: 72px;
+    }
+}
+
+.capture-btn::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: var(--gradient-pink);
+    transition: all 0.3s;
+}
+
+.capture-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 30px rgba(231, 90, 151, 0.5);
+}
+
+.capture-btn:active::after {
+    inset: 10px;
+}
+
+/* Thumbnails */
+.thumbnails-strip {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+.thumbnail {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 3px solid var(--purple-light);
+    opacity: 0.4;
+    transition: all 0.3s;
+}
+
+.thumbnail.captured {
+    opacity: 1;
+    border-color: var(--purple);
+    box-shadow: var(--shadow-sm);
+}
+
+.thumbnail img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail.empty {
+    background: rgba(200, 157, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--purple);
+}
+
+/* ========================================
+   Camera Filter Strip (TikTok-style)
+   ======================================== */
+.camera-filter-strip {
+    margin-top: 12px;
+    padding: 8px 0;
+}
+
+.camera-filter-scroll {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 4px 8px 10px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.camera-filter-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.camera-filter-item {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px solid transparent;
+    border-radius: 14px;
+    padding: 8px 12px;
+    cursor: pointer;
+    transition: all 0.25s;
+    min-width: 64px;
+}
+
+.camera-filter-item:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+}
+
+.camera-filter-item.active {
+    border-color: var(--purple);
+    background: var(--purple-light);
+    box-shadow: 0 2px 12px rgba(155, 109, 215, 0.3);
+}
+
+.camera-filter-icon {
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.camera-filter-label {
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: var(--gray);
+    white-space: nowrap;
+}
+
+.camera-filter-item.active .camera-filter-label {
+    color: var(--purple-dark);
+}
+
+/* Camera Filter Tabs (Beauty / Color) */
+.camera-filter-tabs {
+    display: flex;
+    gap: 6px;
+    margin-top: 12px;
+    padding: 3px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+}
+
+.camera-tab-btn {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 11px;
+    background: transparent;
+    color: var(--gray);
+    font-weight: 700;
+    font-size: 0.82rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: var(--font-main);
+    white-space: nowrap;
+}
+
+.camera-tab-btn.active {
+    background: var(--gradient-purple);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.camera-tab-btn:hover:not(.active) {
+    color: var(--purple);
+    background: rgba(200, 157, 255, 0.1);
+}
+
+/* ========================================
+   Decorate Page
+   ======================================== */
+.decorate-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 16px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 8px 16px;
+    min-height: calc(100vh - 80px);
+    position: relative;
+    z-index: 1;
+}
+
+@media (max-width: 900px) {
+    .decorate-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 6px 10px;
+        min-height: auto;
+    }
+}
+
+.strip-preview-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    position: sticky;
+    top: 0;
+}
+
+@media (max-width: 900px) {
+    .strip-preview-container {
+        padding: 6px 4px;
+        position: relative;
+        top: auto;
+    }
+}
+
+.photo-strip {
+    background: white;
+    padding: 10px;
+    border-radius: 4px;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    display: inline-block;
+}
+
+.photo-strip-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* === Strip photo sizing per layout === */
+.photo-strip .strip-photo {
+    width: 220px;
+    border-radius: 2px;
+    overflow: hidden;
+    position: relative;
+}
+
+.photo-strip .strip-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* 3-photo strip */
+.strip-layout-3 .strip-photo {
+    width: 240px;
+}
+
+/* 4-photo strip (2x2 grid) */
+.strip-layout-4 .photo-strip-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+.strip-layout-4 .strip-photo {
+    width: 130px;
+}
+
+/* 6-photo strip */
+.strip-layout-6 .photo-strip-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+}
+
+.strip-layout-6 .strip-photo {
+    width: 130px;
+}
+
+/* Mobile strip sizes - use smaller widths directly */
+@media (max-width: 900px) {
+    .photo-strip {
+        padding: 6px;
+    }
+
+    .photo-strip .strip-photo {
+        width: 140px;
+    }
+
+    .strip-layout-3 .strip-photo {
+        width: 150px;
+    }
+
+    .strip-layout-4 .strip-photo {
+        width: 90px;
+    }
+
+    .strip-layout-6 .strip-photo {
+        width: 90px;
+    }
+
+    .photo-strip-inner {
+        gap: 3px;
+    }
+
+    .strip-layout-6 .photo-strip-inner {
+        gap: 3px;
+    }
+}
+
+/* ========================================
+   Decoration Panel
+   ======================================== */
+.decoration-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Mode Toggle */
+.decorate-mode-toggle {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    background: rgba(255, 255, 255, 0.5);
+    padding: 4px;
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+}
+
+.mode-toggle-btn {
+    flex: 1;
+    padding: 10px 8px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--gray);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.25s;
+    font-family: var(--font-main);
+}
+
+.mode-toggle-btn.active {
+    background: var(--purple);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.mode-toggle-btn:hover:not(.active) {
+    color: var(--purple);
+    background: rgba(200, 157, 255, 0.1);
+}
+
+/* Theme Grid */
+.themes-grid-new {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.theme-card-new {
+    padding: 10px 6px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.6);
+    border: 2px solid transparent;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.25s;
+}
+
+.theme-card-new:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.theme-card-new.active {
+    border-color: var(--purple);
+    background: var(--purple-light);
+    box-shadow: 0 2px 12px rgba(155, 109, 215, 0.25);
+}
+
+.theme-card-emoji {
+    font-size: 1.6rem;
+    margin-bottom: 2px;
+}
+
+.theme-card-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--dark);
+}
+
+.theme-card-new.active .theme-card-label {
+    color: var(--purple-dark);
+}
+
+/* Custom Controls Panel */
+.custom-controls-panel {
+    margin-bottom: 12px;
+    max-height: 35vh;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.custom-controls-panel::-webkit-scrollbar {
+    width: 4px;
+}
+
+.custom-controls-panel::-webkit-scrollbar-thumb {
+    background: var(--purple);
+    border-radius: 2px;
+}
+
+/* Frame scroll row */
+.frame-scroll-row {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.frame-scroll-row::-webkit-scrollbar {
+    display: none;
+}
+
+.frame-chip {
+    flex: 0 0 auto;
+    padding: 6px 12px;
+    border-radius: 20px;
+    border: 2px solid var(--purple-light);
+    background: white;
+    color: var(--dark);
+    font-size: 0.78rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-main);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.frame-chip:hover {
+    border-color: var(--purple);
+    transform: translateY(-1px);
+}
+
+.frame-chip.active {
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+}
+
+/* Filter scroll row */
+.filter-scroll-row {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.filter-scroll-row::-webkit-scrollbar {
+    display: none;
+}
+
+.filter-thumb {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    font-family: var(--font-main);
+}
+
+.filter-thumb-img {
+    width: 56px;
+    height: 56px;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 3px solid transparent;
+    transition: all 0.2s;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.filter-thumb.active .filter-thumb-img {
+    border-color: var(--purple);
+    box-shadow: 0 2px 12px rgba(155, 109, 215, 0.3);
+}
+
+.filter-thumb-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.filter-thumb-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    color: var(--gray);
+    white-space: nowrap;
+}
+
+.filter-thumb.active .filter-thumb-label {
+    color: var(--purple-dark);
+}
+
+/* Sticker Category Tabs */
+.sticker-cat-tabs {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.sticker-cat-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.sticker-cat-btn {
+    flex: 0 0 auto;
+    padding: 5px 10px;
+    border-radius: 16px;
+    border: 1.5px solid var(--purple-light);
+    background: rgba(255, 255, 255, 0.6);
+    color: var(--gray);
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font-main);
+}
+
+.sticker-cat-btn:hover {
+    border-color: var(--purple);
+}
+
+.sticker-cat-btn.active {
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+}
+
+/* Stickers Grid */
+.stickers-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 6px;
+}
+
+.sticker-item {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+    user-select: none;
+}
+
+.sticker-item:hover {
+    transform: scale(1.15);
+    background: white;
+    border-color: var(--purple-light);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Draggable sticker on strip */
+.placed-sticker {
+    position: absolute;
+    cursor: grab;
+    user-select: none;
+    z-index: 10;
+    font-size: 2rem;
+    transition: transform 0.1s;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.placed-sticker:hover {
+    transform: scale(1.1);
+}
+
+.placed-sticker .remove-sticker {
+    opacity: 0;
+    transition: all 0.2s;
+    font-size: 0.8rem;
+    z-index: 10;
+}
+
+.remove-sticker {
+    position: absolute;
+    top: -12px;
+    right: -12px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ff4757;
+    color: white;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    z-index: 20;
+    line-height: 1;
+    padding-bottom: 2px;
+}
+
+.placed-sticker.selected .resize-handle {
+    opacity: 1;
+}
+
+/* ========================================
+   Photo Strip Frames
+   ======================================== */
+.frame-none .photo-strip {
+    background: white;
+}
+
+.frame-white .photo-strip {
+    background: white;
+    border: 4px solid #e0e0e0;
+    padding: 16px;
+}
+
+.frame-black .photo-strip {
+    background: #1a1a1a;
+    padding: 16px;
+    border: none;
+}
+
+.frame-cute-pink .photo-strip {
+    background: linear-gradient(135deg, #FFE4F0, #FFC0D9);
+    border: 4px solid #FF8DC7;
+    padding: 20px;
+}
+
+.frame-cute-purple .photo-strip {
+    background: linear-gradient(135deg, #F0E4FF, #D0B4FF);
+    border: 4px solid #C89DFF;
+    padding: 20px;
+}
+
+.frame-polaroid .photo-strip {
+    background: white;
+    padding: 20px 20px 60px 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.frame-film .photo-strip {
+    background: #1a1a2e;
+    padding: 24px 20px;
+    border-radius: 2px;
+}
+
+.frame-film .strip-photo {
+    border: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.frame-vintage .photo-strip {
+    background: #F5F0E6;
+    border: 3px solid #D4C5A9;
+    padding: 20px;
+}
+
+.frame-kawaii .photo-strip {
+    background: linear-gradient(180deg, #FFE4F0, #E4F0FF, #F0E4FF);
+    border: 4px dashed #FF8DC7;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+.frame-neon .photo-strip {
+    background: #0a0a1a;
+    border: 2px solid #C89DFF;
+    box-shadow: 0 0 20px rgba(200, 157, 255, 0.4), inset 0 0 20px rgba(200, 157, 255, 0.1);
+    padding: 20px;
+}
+
+.frame-pastel .photo-strip {
+    background: linear-gradient(135deg, #FFDEE9, #B5FFFC);
+    padding: 20px;
+    border-radius: 16px;
+}
+
+.frame-sparkle .photo-strip {
+    background: linear-gradient(135deg, #FFF8E1, #FFD54F, #FFF8E1);
+    border: 3px solid #FFD54F;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(255, 213, 79, 0.3);
+}
+
+/* Section label in decoration panel */
+.section-label {
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+/* Color picker for background */
+.color-options {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+}
+
+.color-swatch {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: all 0.3s;
+    box-shadow: var(--shadow-sm);
+}
+
+.color-swatch:hover {
+    transform: scale(1.2);
+}
+
+.color-swatch.active {
+    border-color: var(--dark);
+    transform: scale(1.15);
+}
+
+/* ========================================
+   Download Page
+   ======================================== */
+.download-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 20px;
+}
+
+.final-strip {
+    margin: 20px auto;
+    padding: 10px;
+    background: white;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    display: inline-block;
+    max-width: 100%;
+}
+
+.final-strip img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin: 0 auto;
+}
+
+.download-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* ========================================
+   Page Transitions
+   ======================================== */
+.page-enter {
+    animation: pageIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* ========================================
+   Header
+   ======================================== */
+.app-header {
+    text-align: center;
+    padding: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.app-logo {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    background: var(--gradient-sunset);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.app-logo:hover {
+    transform: scale(1.05);
+}
+
+/* ========================================
+   Home Page
+   ======================================== */
+.home-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 80px);
+    padding: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    background: var(--gradient-sunset);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: clamp(0.85rem, 2.5vw, 1.1rem);
+    color: var(--gray);
+    font-weight: 500;
+    max-width: 500px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+.layouts-section h2 {
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    color: var(--purple-dark);
+    margin-bottom: 16px;
+}
+
+.layouts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 600px;
+    margin: 0 auto 24px;
+}
+
+@media (max-width: 400px) {
+    .layouts-grid {
+        gap: 8px;
+    }
+}
+
+/* ========================================
+   Utilities
+   ======================================== */
+.text-center {
+    text-align: center;
+}
+
+.mt-2 {
+    margin-top: 16px;
+}
+
+.mt-3 {
+    margin-top: 24px;
+}
+
+.mb-2 {
+    margin-bottom: 16px;
+}
+
+.gap-2 {
+    gap: 16px;
+}
+
+/* ========================================
+   Scrollbar
+   ======================================== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--purple);
+    border-radius: 4px;
+}
+
+/* ========================================
+   Loading Spinner
+   ======================================== */
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid var(--purple-light);
+    border-top-color: var(--purple);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   Back Button
+   ======================================== */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 10;
+}
+
+/* ========================================
+   Shake animation for capture
+   ======================================== */
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-5px);
+    }
+
+    75% {
+        transform: translateX(5px);
+    }
+}
+
+.camera-shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+@media (max-width: 768px) {
+    .decorate-layout {
+        grid-template-columns: 1fr;
+        padding: 8px;
+    }
+
+    .photo-strip .strip-photo {
+        width: 220px;
+    }
+
+    .stickers-grid {
+        grid-template-columns: repeat(6, 1fr);
+    }
+
+    .themes-grid-new {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .camera-container {
+        aspect-ratio: 3/4;
+    }
+}
+
+@media (max-width: 480px) {
+    .app-header {
+        padding: 10px;
+    }
+
+    .app-logo {
+        font-size: 1.4rem;
+    }
+
+    .camera-container {
+        border-radius: var(--radius-md);
+    }
+}
