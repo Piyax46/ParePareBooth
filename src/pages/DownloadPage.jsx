@@ -1,8 +1,49 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
+
+// Confetti colors
+const CONFETTI_COLORS = ['#FF85B3', '#C89DFF', '#8DB8FF', '#FFD88D', '#FF9B9B', '#B8F0D8', '#FFDEE9']
+
+function Confetti() {
+    const [pieces] = useState(() =>
+        Array.from({ length: 40 }, (_, i) => ({
+            id: i,
+            left: `${Math.random() * 100}%`,
+            color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+            delay: `${Math.random() * 2}s`,
+            size: 6 + Math.random() * 8,
+            duration: `${2 + Math.random() * 2}s`,
+        }))
+    )
+
+    return (
+        <div className="celebration-confetti">
+            {pieces.map(p => (
+                <div
+                    key={p.id}
+                    className="confetti-piece"
+                    style={{
+                        left: p.left,
+                        width: p.size,
+                        height: p.size,
+                        background: p.color,
+                        animationDelay: p.delay,
+                        animationDuration: p.duration,
+                    }}
+                />
+            ))}
+        </div>
+    )
+}
 
 export default function DownloadPage({ finalImage, onRetake, onHome }) {
     const [saving, setSaving] = useState(false)
     const [saved, setSaved] = useState(false)
+    const [showConfetti, setShowConfetti] = useState(true)
+
+    useEffect(() => {
+        const timer = setTimeout(() => setShowConfetti(false), 4000)
+        return () => clearTimeout(timer)
+    }, [])
 
     const dataURLtoBlob = (dataURL) => {
         const parts = dataURL.split(',')
@@ -43,10 +84,10 @@ export default function DownloadPage({ finalImage, onRetake, onHome }) {
                 const w = window.open()
                 if (w) {
                     w.document.write(`
-                        <html><head><title>Pare Pare Photo</title></head>
-                        <body style="margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#f0e4ff;">
+                        <html><head><title>Pare Pare Booth</title></head>
+                        <body style="margin:0;display:flex;justify-content:center;align-items:center;min-height:100vh;background:#FFF0F5;">
                             <div style="text-align:center;padding:20px;">
-                                <p style="font-family:sans-serif;color:#9B6DD7;margin-bottom:16px;font-size:1.1rem;">
+                                <p style="font-family:sans-serif;color:#E7549A;margin-bottom:16px;font-size:1.1rem;">
                                     📱 กดค้างที่รูปแล้วเลือก "บันทึกรูปภาพ"
                                 </p>
                                 <img src="${finalImage}" style="max-width:90vw;max-height:80vh;border-radius:8px;box-shadow:0 4px 20px rgba(0,0,0,0.15);" />
@@ -66,7 +107,7 @@ export default function DownloadPage({ finalImage, onRetake, onHome }) {
         if (!finalImage) return
         try {
             const blob = dataURLtoBlob(finalImage)
-            const file = new File([blob], 'pare-pare-photo.png', { type: 'image/png' })
+            const file = new File([blob], 'pare-pare-booth-photo.png', { type: 'image/png' })
 
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
                 await navigator.share({
@@ -123,7 +164,7 @@ export default function DownloadPage({ finalImage, onRetake, onHome }) {
                 </button>
                 <img
                     src={finalImage}
-                    alt="Photo Strip"
+                    alt="Pare Pare Booth Photo"
                     style={{ maxWidth: '100%', maxHeight: '85vh', objectFit: 'contain' }}
                 />
             </div>
@@ -132,11 +173,13 @@ export default function DownloadPage({ finalImage, onRetake, onHome }) {
 
     return (
         <div className="download-container page-enter">
+            {showConfetti && <Confetti />}
+
             <div style={{ textAlign: 'center', marginBottom: '16px' }}>
                 <h2 style={{
                     fontFamily: "'Fredoka One', cursive",
                     fontSize: '2rem',
-                    background: 'linear-gradient(135deg, #FF9B9B, #FF8DC7, #C89DFF)',
+                    background: 'linear-gradient(135deg, #FF85B3, #FF5694, #C89DFF)',
                     WebkitBackgroundClip: 'text',
                     WebkitTextFillColor: 'transparent',
                     marginBottom: '8px'
@@ -150,7 +193,7 @@ export default function DownloadPage({ finalImage, onRetake, onHome }) {
 
             {finalImage && (
                 <div className="final-strip">
-                    <img src={finalImage} alt="Final Photo Strip" />
+                    <img src={finalImage} alt="Pare Pare Booth Photo Strip" />
                 </div>
             )}
 
@@ -170,7 +213,7 @@ export default function DownloadPage({ finalImage, onRetake, onHome }) {
                         disabled={saving}
                         style={{ flex: 1 }}
                     >
-                        {saving ? '⏳...' : '📥 โหลดลงเครื่อง'}
+                        {saving ? '⏳...' : saved ? '✅ สำเร็จ!' : '📥 โหลดลงเครื่อง'}
                     </button>
                     {canShareFiles && (
                         <button className="btn btn-secondary" onClick={handleShare} style={{ flex: 1 }}>
@@ -188,6 +231,16 @@ export default function DownloadPage({ finalImage, onRetake, onHome }) {
                     🏠 หน้าหลัก
                 </button>
             </div>
+
+            <p style={{
+                marginTop: '16px',
+                fontSize: '0.72rem',
+                color: 'var(--gray)',
+                fontWeight: 500,
+                opacity: 0.6
+            }}>
+                Made with ❤️ by Pare Pare Booth
+            </p>
         </div>
     )
 }

@@ -40,6 +40,21 @@ const BEAUTY_PRESETS = [
     { id: 'cool-tone', label: 'Cool Tone', icon: '🧊', smooth: 3, bright: 0.04, glow: 0.18 },
 ]
 
+// ============ FILM CAMERA SIMULATIONS ============
+const FILM_CAMERAS = [
+    { id: 'none', label: 'ไม่ใช้ฟิล์ม', brand: '', icon: '📷', css: 'none', grain: 0, vignette: 0 },
+    { id: 'portra400', label: 'Portra 400', brand: 'Kodak', icon: '🟡', css: 'sepia(0.15) saturate(1.2) brightness(1.05) contrast(0.95)', grain: 0.12, vignette: 0.25, desc: 'Warm skin tones, soft pastels' },
+    { id: 'gold200', label: 'Gold 200', brand: 'Kodak', icon: '🌟', css: 'sepia(0.25) saturate(1.4) brightness(1.08) contrast(1.05)', grain: 0.18, vignette: 0.3, desc: 'Classic warm golden look' },
+    { id: 'ektar100', label: 'Ektar 100', brand: 'Kodak', icon: '🔴', css: 'saturate(1.7) contrast(1.15) brightness(1.02)', grain: 0.08, vignette: 0.2, desc: 'Ultra vivid, fine grain' },
+    { id: 'superia400', label: 'Superia 400', brand: 'Fujifilm', icon: '🟢', css: 'saturate(1.15) hue-rotate(8deg) contrast(0.95) brightness(1.05)', grain: 0.15, vignette: 0.25, desc: 'Cool greens, natural tones' },
+    { id: 'pro400h', label: 'Pro 400H', brand: 'Fujifilm', icon: '💠', css: 'saturate(0.85) brightness(1.1) contrast(0.9) hue-rotate(5deg)', grain: 0.1, vignette: 0.2, desc: 'Soft pastel, dreamy' },
+    { id: 'velvia50', label: 'Velvia 50', brand: 'Fujifilm', icon: '🟣', css: 'saturate(2.0) contrast(1.25) brightness(0.95)', grain: 0.06, vignette: 0.3, desc: 'Ultra vivid, deep colors' },
+    { id: 'hp5', label: 'HP5 Plus', brand: 'Ilford', icon: '⬛', css: 'grayscale(1) contrast(1.15) brightness(1.05)', grain: 0.22, vignette: 0.35, desc: 'Classic B&W, dramatic' },
+    { id: 'polaroid600', label: '600 Film', brand: 'Polaroid', icon: '🤍', css: 'sepia(0.2) brightness(1.1) contrast(0.85) saturate(0.9)', grain: 0.14, vignette: 0.2, desc: 'Faded, warm, nostalgic' },
+    { id: 'lomo800', label: '800', brand: 'Lomography', icon: '🌈', css: 'saturate(1.8) hue-rotate(-15deg) contrast(1.3) brightness(0.95)', grain: 0.2, vignette: 0.4, desc: 'Cross-processed, wild colors' },
+    { id: 'cinestill800t', label: '800T', brand: 'CineStill', icon: '🎬', css: 'hue-rotate(10deg) saturate(1.3) contrast(1.1) brightness(0.98)', grain: 0.16, vignette: 0.3, desc: 'Cinematic tungsten halation' },
+]
+
 export default function CameraPage({ photoCount, onComplete, onBack }) {
     const videoRef = useRef(null)
     const canvasRef = useRef(null)
@@ -58,7 +73,8 @@ export default function CameraPage({ photoCount, onComplete, onBack }) {
     const [cameraLoading, setCameraLoading] = useState(false)
     const [activeFilter, setActiveFilter] = useState('none')
     const [activeBeauty, setActiveBeauty] = useState('off')
-    const [filterTab, setFilterTab] = useState('beauty') // 'beauty' | 'color'
+    const [activeFilm, setActiveFilm] = useState('none')
+    const [filterTab, setFilterTab] = useState('beauty') // 'beauty' | 'color' | 'film'
 
     const checkCameras = useCallback(async () => {
         try {
@@ -244,8 +260,18 @@ export default function CameraPage({ photoCount, onComplete, onBack }) {
         }
     }, [cameraReady, isBeautyActive, activeBeauty, currentBeauty, facingMode])
 
-    // Get current filter CSS
-    const currentFilterCSS = CAMERA_FILTERS.find(f => f.id === activeFilter)?.css || 'none'
+    // Get current filter CSS (combine color filter + film camera)
+    const currentFilmCamera = FILM_CAMERAS.find(f => f.id === activeFilm) || FILM_CAMERAS[0]
+    const isFilmActive = activeFilm !== 'none'
+    const combinedFilterCSS = (() => {
+        const colorCSS = CAMERA_FILTERS.find(f => f.id === activeFilter)?.css || 'none'
+        const filmCSS = currentFilmCamera.css || 'none'
+        if (colorCSS === 'none' && filmCSS === 'none') return 'none'
+        if (colorCSS === 'none') return filmCSS
+        if (filmCSS === 'none') return colorCSS
+        return `${colorCSS} ${filmCSS}`
+    })()
+    const currentFilterCSS = combinedFilterCSS
 
     // Capture photo with beauty + color filter applied
     const capturePhoto = useCallback(() => {
@@ -258,9 +284,15 @@ export default function CameraPage({ photoCount, onComplete, onBack }) {
         canvas.height = video.videoHeight
         const ctx = canvas.getContext('2d')
 
-        // Apply color filter
-        const filterCSS = CAMERA_FILTERS.find(f => f.id === activeFilter)?.css || 'none'
-        ctx.filter = filterCSS
+        // Apply color filter + film camera filter
+        const colorCSS = CAMERA_FILTERS.find(f => f.id === activeFilter)?.css || 'none'
+        const filmCam = FILM_CAMERAS.find(f => f.id === activeFilm) || FILM_CAMERAS[0]
+        const filmCSS = filmCam.css || 'none'
+        let combinedFilter = 'none'
+        if (colorCSS !== 'none' && filmCSS !== 'none') combinedFilter = `${colorCSS} ${filmCSS}`
+        else if (colorCSS !== 'none') combinedFilter = colorCSS
+        else if (filmCSS !== 'none') combinedFilter = filmCSS
+        ctx.filter = combinedFilter
 
         if (facingMode === 'user') {
             ctx.translate(canvas.width, 0)
@@ -314,8 +346,37 @@ export default function CameraPage({ photoCount, onComplete, onBack }) {
             }
         }
 
+        // Apply film grain + vignette to captured image
+        if (filmCam.grain > 0 || filmCam.vignette > 0) {
+            const w = canvas.width
+            const h = canvas.height
+
+            // Grain effect
+            if (filmCam.grain > 0) {
+                const grainData = ctx.getImageData(0, 0, w, h)
+                const pixels = grainData.data
+                const intensity = filmCam.grain * 60
+                for (let i = 0; i < pixels.length; i += 4) {
+                    const noise = (Math.random() - 0.5) * intensity
+                    pixels[i] += noise
+                    pixels[i + 1] += noise
+                    pixels[i + 2] += noise
+                }
+                ctx.putImageData(grainData, 0, 0)
+            }
+
+            // Vignette effect
+            if (filmCam.vignette > 0) {
+                const gradient = ctx.createRadialGradient(w / 2, h / 2, w * 0.3, w / 2, h / 2, w * 0.85)
+                gradient.addColorStop(0, 'rgba(0,0,0,0)')
+                gradient.addColorStop(1, `rgba(0,0,0,${filmCam.vignette})`)
+                ctx.fillStyle = gradient
+                ctx.fillRect(0, 0, w, h)
+            }
+        }
+
         return canvas.toDataURL('image/png')
-    }, [facingMode, activeFilter, activeBeauty])
+    }, [facingMode, activeFilter, activeBeauty, activeFilm])
 
     const startCountdown = useCallback(() => {
         if (isCapturing || photos.length >= photoCount) return
@@ -485,6 +546,32 @@ export default function CameraPage({ photoCount, onComplete, onBack }) {
                         </div>
                     )}
 
+                    {/* Film camera badge */}
+                    {isFilmActive && cameraReady && (
+                        <div style={{
+                            position: 'absolute', top: isBeautyActive ? 48 : 16, left: 16,
+                            background: 'rgba(30, 30, 30, 0.75)', backdropFilter: 'blur(10px)',
+                            color: 'white', padding: '4px 12px', borderRadius: '20px',
+                            fontSize: '0.72rem', fontWeight: 700, zIndex: 5,
+                            display: 'flex', alignItems: 'center', gap: '5px',
+                            border: '1px solid rgba(255,255,255,0.2)'
+                        }}>
+                            🎞️ {currentFilmCamera.brand} {currentFilmCamera.label}
+                        </div>
+                    )}
+
+                    {/* Film grain overlay */}
+                    {isFilmActive && cameraReady && currentFilmCamera.grain > 0 && (
+                        <div className="film-grain-overlay" style={{ opacity: currentFilmCamera.grain * 2 }} />
+                    )}
+
+                    {/* Film vignette overlay */}
+                    {isFilmActive && cameraReady && currentFilmCamera.vignette > 0 && (
+                        <div className="film-vignette-overlay" style={{
+                            background: `radial-gradient(circle, transparent 40%, rgba(0,0,0,${currentFilmCamera.vignette}) 100%)`
+                        }} />
+                    )}
+
                     {countdown !== null && (
                         <div className="camera-overlay">
                             <div className="countdown-display" key={countdown}>{countdown}</div>
@@ -523,13 +610,19 @@ export default function CameraPage({ photoCount, onComplete, onBack }) {
                         className={`camera-tab-btn ${filterTab === 'beauty' ? 'active' : ''}`}
                         onClick={() => setFilterTab('beauty')}
                     >
-                        ✨ Beauty Filter
+                        ✨ Beauty
                     </button>
                     <button
                         className={`camera-tab-btn ${filterTab === 'color' ? 'active' : ''}`}
                         onClick={() => setFilterTab('color')}
                     >
-                        🎨 Color Filter
+                        🎨 Color
+                    </button>
+                    <button
+                        className={`camera-tab-btn ${filterTab === 'film' ? 'active' : ''}`}
+                        onClick={() => setFilterTab('film')}
+                    >
+                        🎞️ Film Camera
                     </button>
                 </div>
 
@@ -545,6 +638,27 @@ export default function CameraPage({ photoCount, onComplete, onBack }) {
                                 >
                                     <div className="camera-filter-icon">{preset.icon}</div>
                                     <span className="camera-filter-label">{preset.label}</span>
+                                </button>
+                            ))}
+                        </div>
+                    </div>
+                )}
+
+                {/* Film Camera Strip */}
+                {filterTab === 'film' && (
+                    <div className="camera-filter-strip">
+                        <div className="camera-filter-scroll">
+                            {FILM_CAMERAS.map(film => (
+                                <button
+                                    key={film.id}
+                                    className={`camera-filter-item film-item ${activeFilm === film.id ? 'active' : ''}`}
+                                    onClick={() => setActiveFilm(film.id)}
+                                >
+                                    <div className="camera-filter-icon">{film.icon}</div>
+                                    <span className="camera-filter-label">
+                                        {film.brand ? <span style={{ fontSize: '0.55rem', opacity: 0.7, display: 'block', lineHeight: 1 }}>{film.brand}</span> : null}
+                                        {film.label}
+                                    </span>
                                 </button>
                             ))}
                         </div>
